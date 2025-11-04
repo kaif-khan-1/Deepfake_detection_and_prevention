@@ -1,0 +1,225 @@
+/* Neural Network Loader */
+.neural-loader-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(15, 23, 42, 0.95);
+  backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  color: white;
+}
+
+.neural-network-visualization {
+  margin-bottom: 2rem;
+  position: relative;
+}
+
+.network-svg {
+  filter: drop-shadow(0 0 20px rgba(0, 243, 255, 0.3));
+}
+
+.loader-content {
+  text-align: center;
+  max-width: 500px;
+}
+
+.loader-content h3 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  background: linear-gradient(45deg, #00f3ff, #ff00ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.progress-container {
+  position: relative;
+  margin-bottom: 2rem;
+}
+
+.progress-bar {
+  width: 300px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+  overflow: hidden;
+  position: relative;
+  margin: 0 auto 0.5rem;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #00f3ff, #ff00ff, #00ff9d);
+  border-radius: 2px;
+  position: relative;
+}
+
+.progress-glow {
+  position: absolute;
+  top: -2px;
+  right: -10px;
+  width: 20px;
+  height: 8px;
+  background: radial-gradient(circle, #00f3ff, transparent);
+  filter: blur(5px);
+  opacity: 0.8;
+}
+
+.progress-text {
+  font-size: 0.9rem;
+  color: #00f3ff;
+  font-weight: 600;
+}
+
+.processing-stages {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: flex-start;
+  max-width: 250px;
+  margin: 0 auto;
+}
+
+.stage {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.85rem;
+  opacity: 0.3;
+  transition: all 0.3s ease;
+}
+
+.stage.active {
+  opacity: 1;
+  color: #00f3ff;
+}
+
+.stage-icon {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  background: rgba(0, 243, 255, 0.2);
+  border: 1px solid currentColor;
+}
+
+.stage.active .stage-icon {
+  background: #00f3ff;
+  color: #0f172a;
+}
+
+/* Quantum Spinner */
+.quantum-spinner {
+  position: relative;
+  display: inline-block;
+}
+
+.quantum-particle {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  margin: -4px 0 0 -4px;
+  filter: drop-shadow(0 0 6px currentColor);
+}
+
+/* Matrix Loader */
+.matrix-loader {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.8);
+  margin: 1rem 0;
+}
+
+.matrix-column {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.matrix-char {
+  color: #00ff41;
+  font-family: 'Courier New', monospace;
+  font-size: 14px;
+  font-weight: bold;
+  text-shadow: 0 0 10px #00ff41;
+  line-height: 1;
+}
+
+/* Pulse Loader */
+.pulse-loader {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pulse-ring {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border: 2px solid #00f3ff;
+  border-radius: 50%;
+  opacity: 1;
+}
+
+.pulse-center {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #00f3ff;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .neural-loader-container {
+    padding: 1rem;
+  }
+  
+  .loader-content h3 {
+    font-size: 1.25rem;
+  }
+  
+  .progress-bar {
+    width: 250px;
+  }
+  
+  .neural-network-visualization svg {
+    width: 250px;
+    height: 150px;
+  }
+}
+
+@media (max-width: 480px) {
+  .progress-bar {
+    width: 200px;
+  }
+  
+  .processing-stages {
+    max-width: 200px;
+  }
+  
+  .stage {
+    font-size: 0.8rem;
+  }
+}
